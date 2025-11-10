@@ -1,0 +1,13 @@
+/* tablets */
+@media (max-width: 1000px){
+  .grid-cartoes{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* celulares */
+@media (max-width: 640px){
+  #navegacao-principal{ display:none }   
+  #menu-mobile{ display:block }            
+  .grid-cartoes{ grid-template-columns: 1fr; }
+  #secao-destaque{ padding: 72px 0 40px }
+  #rodape-site .miolo{ height:auto; padding: 16px 0; flex-direction:column }
+}

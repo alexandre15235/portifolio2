@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Habilidades — Alexandre Alkmim Rocha Souto Amaral</title>
+  <meta name="description" content="Habilidades técnicas e ferramentas dominadas por Alexandre Alkmim Rocha Souto Amaral." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+
+  <!-- Estilos específicos desta página (escopo local) -->
+  <style>
+    #secao-habilidades{ margin: 24px 0 40px }
+    .grade-habilidades{
+      display:grid; gap:16px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .habilidade{ display:flex; flex-direction:column; gap:10px }
+    .cabecalho-habilidade{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      font-weight:700;
+    }
+    .nivel-texto{ color: var(--texto-suave); font-weight:600; font-size:14px }
+
+    .barra-progresso{
+      position:relative; height:10px; border-radius:999px;
+      background: color-mix(in oklab, var(--cartao) 70%, var(--borda));
+      border: 1px solid var(--borda);
+      overflow:hidden;
+    }
+    .preenchimento{
+      position:absolute; inset:0 auto 0 0; width:0;
+      background: linear-gradient(90deg, var(--destaque), var(--destaque-2));
+      border-right: 1px solid color-mix(in oklab, var(--destaque) 70%, black);
+      transition: width .9s ease;
+    }
+    /* anima ao revelar */
+    .habilidade.revelar.visivel .preenchimento{ width: var(--alvo, 0%) }
+
+    /* responsivo */
+    @media (max-width: 1000px){
+      .grade-habilidades{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px){
+      .grade-habilidades{ grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Cabeçalho -->
+  <header id="cabecalho-site">
+    <div id="barra-superior" class="container">
+      <a id="marca" href="index.html" aria-label="Página inicial">
+        <span class="logotipo" aria-hidden="true"></span>
+        <span>Portfólio</span>
+      </a>
+
+      <nav id="navegacao-principal" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="about.html">Sobre</a>
+        <a href="skills.html" class="ativo">Habilidades</a>
+        <a href="projects.html">Projetos</a>
+        <a href="contact.html">Contato</a>
+      </nav>
+
+      <button id="menu-mobile" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      <button id="botao-tema" aria-label="Alternar tema">🌙</button>
+    </div>
+
+    <nav id="navegacao-mobile" class="container" aria-label="Navegação mobile">
+      <a href="index.html">Início</a>
+      <a href="about.html">Sobre</a>
+      <a href="skills.html" class="ativo">Habilidades</a>
+      <a href="projects.html">Projetos</a>
+      <a href="contact.html">Contato</a>
+    </nav>
+  </header>
+
+  <!-- Conteúdo principal -->
+  <main id="conteudo-principal" class="container">
+    <h1 class="titulo-pagina revelar">Habilidades</h1>
+    <p class="paragrafo-longo revelar">
+      Aqui estão minhas principais competências técnicas e ferramentas do dia a dia.  
+      As barras indicam o nível de domínio relativo em cada tecnologia.
+    </p>
+
+    <section id="secao-habilidades" class="grade-habilidades">
+      <article class="cartao habilidade revelar" style="--alvo: 90%">
+        <div class="cabecalho-habilidade">
+          <h3>HTML</h3>
+          <span class="nivel-texto">90%</span>
+        </div>
+        <div class="barra-progresso" aria-label="nível de HTML 90%">
+          <span class="preenchimento" aria-hidden="true"></span>
+        </div>
+      </article>
+
+      <article class="cartao habilidade revelar" style="--alvo: 85%">
+        <div class="cabecalho-habilidade">
+          <h3>CSS</h3>
+          <span class="nivel-texto">85%</span>
+        </div>
+        <div class="barra-progresso" aria-label="nível de CSS 85%">
+          <span class="preenchimento" aria-hidden="true"></span>
+        </div>
+      </article>
+
+      <article class="cartao habilidade revelar" style="--alvo: 80%">
+        <div class="cabecalho-habilidade">
+          <h3>JavaScript</h3>
+          <span class="nivel-texto">80%</span>
+        </div>
+        <div class="barra-progresso" aria-label="nível de JavaScript 80%">
+          <span class="preenchimento" aria-hidden="true"></span>
+        </div>
+      </article>
+
+      <article class="cartao habilidade revelar" style="--alvo: 70%">
+        <div class="cabecalho-habilidade">
+          <h3>Figma</h3>
+          <span class="nivel-texto">70%</span>
+        </div>
+        <div class="barra-progresso" aria-label="nível de Figma 70%">
+          <span class="preenchimento" aria-hidden="true"></span>
+        </div>
+      </article>
+
+      <article class="cartao habilidade revelar" style="--alvo: 70%">
+        <div class="cabecalho-habilidade">
+          <h3>MySQL</h3>
+          <span class="nivel-texto">60%</span>
+        </div>
+        <div class="barra-progresso" aria-label="nível de Figma 70%">
+          <span class="preenchimento" aria-hidden="true"></span>
+        </div>
+      </article>
+
+      <article class="cartao habilidade revelar" style="--alvo: 65%">
+        <div class="cabecalho-habilidade">
+          <h3>C#</h3>
+          <span class="nivel-texto">65%</span>
+        </div>
+        <div class="barra-progresso" aria-label="nível de responsividade e acessibilidade 65%">
+          <span class="preenchimento" aria-hidden="true"></span>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer id="rodape-site">
+    <div class="miolo container">
+      <small>© <span id="ano-atual"></span> Alexandre Alkmim Rocha Souto Amaral</small>
+      <nav aria-label="Redes sociais">
+        <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/theme.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

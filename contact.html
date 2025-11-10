@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contato — Alexandre Alkmim Rocha Souto Amaral</title>
+  <meta name="description" content="Entre em contato com Alexandre Alkmim Rocha Souto Amaral." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+
+  <!-- Estilos específicos do formulário (escopo local) -->
+  <style>
+    #secao-contato{ margin: 24px 0 40px }
+    .grade-formulario{
+      display:grid; gap:16px; grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .linha-inteira{ grid-column: 1 / -1; }
+    .rotulo{ font-weight:700; margin-bottom: 6px; display:inline-block }
+    .campo{
+      width:100%; padding:12px; border-radius:12px; border:1px solid var(--borda);
+      background: var(--cartao); color: var(--texto);
+    }
+    .campo::placeholder{ color: color-mix(in oklab, var(--texto-suave) 80%, var(--cartao)) }
+    .grupo{ display:flex; flex-direction:column }
+    .mensagem-erro{
+      display:none; color: tomato; font-size: 13px; margin-top: 6px;
+    }
+    .campo:invalid[aria-invalid="true"] ~ .mensagem-erro{ display:block; }
+
+    .mensagem-formulario{ min-height: 20px; margin-top: 8px; font-weight:700 }
+    .mensagem-formulario.sucesso{ color: limegreen }
+    .mensagem-formulario.erro{ color: tomato }
+
+    /* responsivo */
+    @media (max-width: 640px){
+      .grade-formulario{ grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Cabeçalho -->
+  <header id="cabecalho-site">
+    <div id="barra-superior" class="container">
+      <a id="marca" href="index.html" aria-label="Página inicial">
+        <span class="logotipo" aria-hidden="true"></span>
+        <span>Portfólio</span>
+      </a>
+
+      <nav id="navegacao-principal" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="about.html">Sobre</a>
+        <a href="skills.html">Habilidades</a>
+        <a href="projects.html">Projetos</a>
+        <a href="contact.html" class="ativo">Contato</a>
+      </nav>
+
+      <button id="menu-mobile" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      <button id="botao-tema" aria-label="Alternar tema">🌙</button>
+    </div>
+
+    <nav id="navegacao-mobile" class="container" aria-label="Navegação mobile">
+      <a href="index.html">Início</a>
+      <a href="about.html">Sobre</a>
+      <a href="skills.html">Habilidades</a>
+      <a href="projects.html">Projetos</a>
+      <a href="contact.html" class="ativo">Contato</a>
+    </nav>
+  </header>
+
+  <!-- Conteúdo principal -->
+  <main id="conteudo-principal" class="container">
+    <h1 class="titulo-pagina revelar">Contato</h1>
+    <p class="paragrafo-longo revelar">
+      Preencha o formulário abaixo para falar comigo. Responderei o quanto antes.
+    </p>
+
+    <section id="secao-contato" class="revelar">
+      <form id="contactForm" class="cartao" novalidate>
+        <div class="grade-formulario">
+          <div class="grupo">
+            <label class="rotulo" for="campo-nome">Nome</label>
+            <input id="campo-nome" class="campo" type="text" name="nome" placeholder="Seu nome completo" required />
+            <small class="mensagem-erro">Informe seu nome.</small>
+          </div>
+
+          <div class="grupo">
+            <label class="rotulo" for="campo-telefone">Telefone</label>
+            <input id="campo-telefone" class="campo" type="tel" name="telefone" placeholder="(00) 00000-0000" required inputmode="numeric" />
+            <small class="mensagem-erro">Informe um telefone válido.</small>
+          </div>
+
+          <div class="grupo linha-inteira">
+            <label class="rotulo" for="campo-email">Email</label>
+            <input id="campo-email" class="campo" type="email" name="email" placeholder="seu@email.com" required />
+            <small class="mensagem-erro">Informe um e-mail válido.</small>
+          </div>
+
+          <div class="grupo linha-inteira">
+            <label class="rotulo" for="campo-mensagem">Mensagem</label>
+            <textarea id="campo-mensagem" class="campo" name="mensagem" rows="5" placeholder="Escreva sua mensagem" required></textarea>
+            <small class="mensagem-erro">Escreva uma mensagem.</small>
+          </div>
+        </div>
+
+        <button class="botao" type="submit">Enviar</button>
+        <p class="mensagem-formulario" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer id="rodape-site">
+    <div class="miolo container">
+      <small>© <span id="ano-atual"></span> Alexandre Alkmim Rocha Souto Amaral</small>
+      <nav aria-label="Redes sociais">
+        <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Scripts (ordem importante) -->
+  <script src="js/theme.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/masks.js"></script>
+  <script src="js/main.js"></script>
+
+  <!-- Validação -->
+  <script>
+    (function(){
+      const form = document.getElementById('contactForm');
+      if(!form) return;
+
+      const campos = ['campo-nome','campo-telefone','campo-email','campo-mensagem'];
+      campos.forEach(id=>{
+        const el = document.getElementById(id);
+        if(!el) return;
+        el.addEventListener('invalid', ()=> el.setAttribute('aria-invalid','true'));
+        el.addEventListener('input',  ()=> el.removeAttribute('aria-invalid'));
+      });
+    })();
+  </script>
+</body>
+</html>

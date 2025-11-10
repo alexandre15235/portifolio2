@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sobre mim — Alexandre Alkmim Rocha Souto Amaral</title>
+  <meta name="description" content="Conheça mais sobre Alexandre Alkmim Rocha Souto Amaral — desenvolvedor front-end focado em interfaces modernas." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <!-- Cabeçalho -->
+  <header id="cabecalho-site">
+    <div id="barra-superior" class="container">
+      <a id="marca" href="index.html" aria-label="Página inicial">
+        <span class="logotipo" aria-hidden="true"></span>
+        <span>Portfólio</span>
+      </a>
+
+      <nav id="navegacao-principal" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="about.html" class="ativo">Sobre</a>
+        <a href="skills.html">Habilidades</a>
+        <a href="projects.html">Projetos</a>
+        <a href="contact.html">Contato</a>
+      </nav>
+
+      <button id="menu-mobile" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      <button id="botao-tema" aria-label="Alternar tema">🌙</button>
+    </div>
+
+    <nav id="navegacao-mobile" class="container" aria-label="Navegação mobile">
+      <a href="index.html">Início</a>
+      <a href="about.html" class="ativo">Sobre</a>
+      <a href="skills.html">Habilidades</a>
+      <a href="projects.html">Projetos</a>
+      <a href="contact.html">Contato</a>
+    </nav>
+  </header>
+
+  <!-- Conteúdo principal -->
+  <main id="conteudo-principal" class="container">
+    <h1 class="titulo-pagina revelar">Sobre mim</h1>
+    <p class="paragrafo-longo revelar">
+      Sou Alexandre Alkmim Rocha Souto Amaral, desenvolvedor front-end apaixonado por tecnologia, interfaces modernas e design responsivo.
+      Meu foco é transformar ideias em experiências digitais intuitivas e eficientes.
+      Sempre busco aprendizado contínuo e aprimoramento técnico.
+    </p>
+
+    <!-- Botão que abre o modal -->
+    <button class="botao revelar" data-abrir-modal="#modal-curiosidades">Ver curiosidades</button>
+
+    <!-- Modal -->
+    <div class="modal" id="modal-curiosidades" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="fundo-modal" tabindex="-1"></div>
+      <div class="caixa-modal" role="document">
+        <button class="botao-fechar-modal" aria-label="Fechar" data-fechar-modal>×</button>
+        <h2 class="titulo-pagina">Curiosidades</h2>
+        <p class="paragrafo-longo">
+          🧠 Adoro desafios de lógica e resolver problemas complexos.<br>
+          🎧 Música é minha fonte de concentração durante o desenvolvimento.<br>
+          ☕ Café e código são a dupla que me acompanha em todos os projetos.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Rodapé -->
+  <footer id="rodape-site">
+    <div class="miolo container">
+      <small>© <span id="ano-atual"></span> Alexandre Alkmim Rocha Souto Amaral</small>
+      <nav aria-label="Redes sociais">
+        <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/theme.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

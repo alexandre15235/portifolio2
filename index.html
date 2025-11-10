@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfólio —  Alexandre Alkmim Rocha Souto Amaral</title>
+  <meta name="description" content="Portfólio moderno, responsivo e acessível de Alexandre Alkmim Rocha Souto Amaral." />
+
+  <!-- Fonte -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet" />
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <!-- Cabeçalho fixo -->
+  <header id="cabecalho-site">
+    <div id="barra-superior" class="container">
+      <a id="marca" href="index.html" aria-label="Página inicial">
+        <span class="logotipo" aria-hidden="true"></span>
+        <span>Portfólio</span>
+      </a>
+
+      <!-- Navegação desktop -->
+      <nav id="navegacao-principal" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="about.html">Sobre</a>
+        <a href="skills.html">Habilidades</a>
+        <a href="projects.html">Projetos</a>
+        <a href="contact.html">Contato</a>
+      </nav>
+
+      <!-- Botões de ação -->
+      <button id="menu-mobile" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      <button id="botao-tema" aria-label="Alternar tema">🌙</button>
+    </div>
+
+    <!-- Navegação mobile (abre/fecha pelo botão ☰) -->
+    <nav id="navegacao-mobile" class="container" aria-label="Navegação mobile">
+      <a href="index.html">Início</a>
+      <a href="about.html">Sobre</a>
+      <a href="skills.html">Habilidades</a>
+      <a href="projects.html">Projetos</a>
+      <a href="contact.html">Contato</a>
+    </nav>
+  </header>
+
+  <!-- Conteúdo principal -->
+  <main id="conteudo-principal">
+    <!-- Seção de destaque / hero -->
+    <section id="secao-destaque" class="container revelar" data-parallax data-velocidade="0.35">
+  <div class="perfil">
+    <img src="assets/images/foto-perfil.png" alt="Foto de Alexandre Alkmim Rocha Souto Amaral" class="foto-perfil" loading="lazy" />
+    <div class="texto-intro">
+      <h1 class="titulo">
+        <span data-digitar data-palavras="Olá, eu sou o Alexandre Alkmim.|Front-end & UI.|Vamos construir algo incrível?"></span>
+      </h1>
+      <p class="subtitulo">Portfólio moderno, 100% responsivo e acessível.</p>
+      <a class="botao" href="projects.html">Ver projetos</a>
+    </div>
+    <div class="redes-sociais">
+  <a href="https://wa.me/5531996428355" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <img src="assets/icons/WhatsApp.svg.webp" alt="WhatsApp" />
+  </a>
+  <a href="https://www.instagram.com/alexandre_alkmims/" target="_blank" rel="noopener" aria-label="Instagram">
+    <img src="assets/icons/insta.jpg" alt="Instagram" />
+  </a>
+</div>
+
+  </div>
+</section>
+
+
+    <!-- Seção de destaques rápidos -->
+    <section class="container">
+      <h2 class="titulo-pagina revelar">Destaques</h2>
+      <div class="grid-cartoes">
+        <article class="cartao revelar">Projeto A — breve descrição do impacto e stack.</article>
+        <article class="cartao revelar">Projeto B — foco em UI/UX e performance.</article>
+        <article class="cartao revelar">Projeto C — integração com API e responsividade.</article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer id="rodape-site">
+    <div class="miolo container">
+      <small>© <span id="ano-atual"> 
+      </span> Alexandre Alkmim Rocha Souto Amaral</small>
+      <nav aria-label="Redes sociais">
+        <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Scripts  -->
+  <script src="js/theme.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

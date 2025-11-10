@@ -1,0 +1,256 @@
+:root{
+  --fundo: #0b0c10;
+  --fundo-mole: #12141b;
+  --texto: #e9edf1;
+  --texto-suave: #a6b0c3;
+  --borda: #21273a;
+  --destaque: #7c5cff;
+  --destaque-2: #00d1b2;
+  --cartao: #141827;
+  --raio: 16px;
+  --largura-maxima: 1080px;
+}
+
+html[data-tema="claro"]{
+  --fundo: #f7f8fb;
+  --fundo-mole: #ffffff;
+  --texto: #11131a;
+  --texto-suave: #4b5568;
+  --borda: #e5e7f0;
+  --cartao: #ffffff;
+}
+
+*{ box-sizing:border-box }
+html, body { height: 100% }
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans";
+  background: var(--fundo);
+  color: var(--texto);
+  line-height: 1.6;
+}
+
+/* utilidades */
+.container{ max-width: var(--largura-maxima); margin: 0 auto; padding: 0 20px }
+.botao{
+  display:inline-block; border:none; cursor:pointer; font-weight:700;
+  padding:12px 18px; border-radius:12px; color:#fff;
+  background: linear-gradient(135deg, var(--destaque), var(--destaque-2));
+  text-decoration:none;
+}
+.cartao{
+  background: var(--cartao);
+  border:1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 20px;
+}
+
+/* cabeçalho */
+#cabecalho-site{
+  position: sticky; top:0; z-index: 50;
+  background: color-mix(in oklab, var(--fundo-mole) 85%, transparent);
+  backdrop-filter: saturate(140%) blur(8px);
+  border-bottom:1px solid var(--borda);
+}
+#barra-superior{
+  height: 64px;
+  display:flex; align-items:center; gap:14px;
+}
+#marca{ display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.4px; color:var(--texto); text-decoration:none }
+#marca .logotipo{ width:32px; height:32px; border-radius:10px; background: linear-gradient(135deg, var(--destaque), var(--destaque-2)); }
+
+#navegacao-principal{ margin-left: auto; display:flex; gap:14px }
+#navegacao-principal a{
+  color: var(--texto); text-decoration:none; font-weight:600; opacity:.9; padding:8px 10px; border-radius:10px;
+}
+#navegacao-principal a.ativo{ color: var(--destaque) }
+
+#botao-tema{ margin-left: 4px; border:1px solid var(--borda); background:var(--cartao); color:var(--texto); border-radius:12px; padding:8px 10px; cursor:pointer }
+
+#menu-mobile{ display:none; margin-left: 4px; border:none; background:none; color:var(--texto); font-size:22px; cursor:pointer }
+
+/* herói (topo da home) */
+#secao-destaque{ padding: 96px 0 56px }
+#secao-destaque .titulo{ font-size: clamp(28px, 3.2vw, 44px); margin:0 }
+#secao-destaque .subtitulo{ margin: 12px 0 24px; color: var(--texto-suave) }
+
+/* RODAPÉ */
+#rodape-site{
+  background: transparent;   /* não precisa de fundo full-bleed */
+  padding: 0;
+}
+
+#rodape-site .miolo{
+  border-top: 1px solid var(--borda);  /* a borda fica no container */
+  padding: 24px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+#rodape-site small{
+  font-size: 14px;
+  color: var(--texto-suave);
+}
+
+#rodape-site nav a{
+  color: var(--texto);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color .3s ease;
+}
+#rodape-site nav a:hover{ color: var(--destaque); }
+
+
+/* navegação mobile aberta */
+#navegacao-mobile{
+  display:none; flex-direction:column; gap:10px; padding: 10px 0 18px;
+}
+#navegacao-mobile a{
+  color: var(--texto); text-decoration:none; font-weight:600; padding:10px 12px; border:1px solid var(--borda); border-radius:12px; background:var(--cartao);
+}
+
+/* componentes genéricos para outras páginas */
+.titulo-pagina{ font-size: clamp(22px, 2.6vw, 32px); margin: 24px 0 8px }
+.paragrafo-longo{ color: var(--texto-suave) }
+.grid-cartoes{
+  display:grid; gap:16px; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 24px 0;
+}
+
+/* === FOTO DE PERFIL / HERO === */
+.perfil{
+  display:flex; align-items:center; justify-content:center;
+  flex-wrap:wrap; gap:40px;
+}
+.foto-perfil{
+  width:220px; height:220px; object-fit:cover;
+  border-radius:50%;
+  border:4px solid var(--borda);
+  box-shadow: 0 8px 25px rgba(0,0,0,.25);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.foto-perfil:hover{
+  transform: scale(1.05);
+  box-shadow: 0 12px 30px rgba(0,0,0,.35);
+}
+.texto-intro{ max-width:480px; text-align:left; }
+@media (max-width:720px){
+  .perfil{ flex-direction:column; text-align:center; }
+  .texto-intro{ text-align:center; }
+}
+
+/* === REDES SOCIAIS / HOME === */
+.redes-sociais {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.redes-sociais a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--cartao);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+/* Hover com cores personalizadas */
+.redes-sociais a[href*="wa.me"]:hover {
+  background: #25d366; /* verde WhatsApp */
+}
+
+.redes-sociais a[href*="instagram.com"]:hover {
+  background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af, #515bd4);
+}
+
+.redes-sociais a:hover {
+  transform: translateY(-3px) scale(1.08);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+}
+
+/* ícones */
+.redes-sociais img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  filter: none !important; /* remove filtro escuro/claro */
+  transition: transform 0.3s ease;
+}
+
+.redes-sociais a:hover img {
+  transform: scale(1.1);
+}
+
+
+/* === animações de revelar ao rolar === */
+.revelar{
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.revelar.visivel{
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* === modal genérico === */
+.modal{
+  position: fixed; inset: 0; z-index: 50;
+  display: none;
+}
+.modal[aria-hidden="false"]{ display: block; }
+
+.fundo-modal{
+  position: absolute; inset: 0; background: rgba(0,0,0,.6);
+}
+.caixa-modal{
+  position: relative; max-width: 720px; margin: 10vh auto;
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 20px;
+}
+.botao-fechar-modal{
+  position:absolute; top:8px; right:8px;
+  border:none; background:transparent; color:var(--texto);
+  font-size: 20px; cursor:pointer;
+}
+
+/* === PARALLAX LEVE NO HERO === */
+#secao-destaque{
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  /* fundo com degradê + textura sutil (pode trocar por imagem em assets/images/bg.jpg) */
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(124,92,255,.18), transparent 60%),
+    radial-gradient(1200px 600px at 120% 10%, rgba(0,209,178,.14), transparent 60%);
+  border-radius: var(--raio);
+  padding: 96px 20px 56px; /* já cobre desktop/mobile */
+}
+
+#secao-destaque::before{
+  /* camada que move no parallax */
+  content:"";
+  position:absolute; inset:-10% -5% -20%;
+  background:
+    radial-gradient(80vmax 40vmax at 20% -10%, rgba(124,92,255,.25), transparent 60%),
+    radial-gradient(80vmax 40vmax at 110% 10%, rgba(0,209,178,.20), transparent 60%);
+  z-index:-1;
+  transform: translate3d(0,0,0);
+  will-change: transform;
+  border-radius: inherit;
+}
+
+/* acessibilidade: se usuário prefere menos movimento, zera o parallax */
+@media (prefers-reduced-motion: reduce){
+  #secao-destaque::before{ transform: none !important; }
+}
